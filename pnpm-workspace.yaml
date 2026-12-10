@@ -1,2 +1,4 @@
 allowBuilds:
   '@parcel/watcher': false
+  argon2: true
+  esbuild: false
