@@ -5,5 +5,6 @@ module.exports = {
   ...base,
   displayName: 'integration',
   testMatch: ['<rootDir>/test/integration/**/*.spec.ts'],
+  globalSetup: '<rootDir>/test/setup/global-setup.ts',
   testTimeout: 30000,
 };
