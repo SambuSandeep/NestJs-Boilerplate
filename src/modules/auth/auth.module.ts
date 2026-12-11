@@ -12,6 +12,7 @@ import { UsersModule } from '@modules/users/users.module';
 
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
+import { AuthV2Controller } from './auth-v2.controller';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { PasswordResetTokensRepository } from './repositories/password-reset-tokens.repository';
 import { RefreshTokensRepository } from './repositories/refresh-tokens.repository';
@@ -29,7 +30,7 @@ import { JwtStrategy } from './strategies/jwt.strategy';
     // Secrets are passed per sign/verify call because access and refresh tokens use different keys.
     JwtModule.register({}),
   ],
-  controllers: [AuthController],
+  controllers: [AuthController, AuthV2Controller],
   providers: [
     AuthService,
     TokenService,
