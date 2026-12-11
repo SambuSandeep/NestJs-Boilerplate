@@ -3,6 +3,7 @@ import { ValidationPipe } from '@nestjs/common';
 
 import { API_PREFIX } from '@common/constants/app.constants';
 import { HttpExceptionFilter } from '@common/filters/http-exception.filter';
+import { configureSwagger } from '@config/swagger.config';
 
 /** Shared by main.ts and e2e tests so both run the exact same HTTP pipeline. */
 export function configureApp(app: INestApplication): INestApplication {
@@ -15,6 +16,7 @@ export function configureApp(app: INestApplication): INestApplication {
     }),
   );
   app.useGlobalFilters(new HttpExceptionFilter());
+  configureSwagger(app);
   app.enableShutdownHooks();
 
   return app;
