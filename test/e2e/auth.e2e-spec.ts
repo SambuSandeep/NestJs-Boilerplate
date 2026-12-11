@@ -70,6 +70,23 @@ describe('Auth (e2e)', () => {
         .send({ ...credentials, email: 'admin-wannabe@example.com', role: 'ADMIN' })
         .expect(400);
     });
+
+    it('returns a structured validation error for invalid input', async () => {
+      const response = await http()
+        .post('/api/auth/register')
+        .send({ email: 'invalid-email' })
+        .expect(400);
+
+      expect(response.body).toMatchObject({
+        success: false,
+        statusCode: 400,
+        message: 'Validation failed',
+        path: '/api/auth/register',
+      });
+
+      expect((response.body as Record<string, unknown>)['errors']).toEqual(expect.any(Array));
+      expect((response.body as Record<string, unknown>)['timestamp']).toEqual(expect.any(String));
+    });
   });
 
   describe('login and protected routes', () => {
